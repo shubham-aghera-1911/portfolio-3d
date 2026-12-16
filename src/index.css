@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@theme { --font-sans:"Inter",system-ui,sans-serif; --font-display:"Space Grotesk","Inter",sans-serif; }
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+html{background:#07080d}
+body{margin:0;background:#07080d;color:#e6e8f0;font-family:var(--font-sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:#5b7cff55}
+.no-cursor,.no-cursor *{cursor:none!important}
+.sec{position:relative;margin:0 auto;max-width:72rem;padding:7rem 1.25rem}
+.grid-bg{background-image:linear-gradient(rgba(120,140,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 15%,transparent 75%)}
+.glass{background:rgba(255,255,255,.04);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08)}
+.grad-text{background:linear-gradient(100deg,#7aa2ff,#a78bfa 55%,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.font-display{font-family:var(--font-display)}
+.tilt{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+.glow{position:relative;overflow:hidden}
+.glow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(122,162,255,.16),transparent 60%)}
+.glow:hover::before{opacity:1}
+.abd::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s;background:conic-gradient(from var(--a),transparent 0 60%,#5b7cff,#a78bfa,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite}
+.abd:hover::after{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:9999px;padding:.8rem 1.4rem;font-size:.9rem;font-weight:500;transition:background .2s,border-color .2s,box-shadow .2s}
+.btn-primary{background:linear-gradient(100deg,#4f6bff,#8b5cf6);color:#fff;box-shadow:0 8px 30px -10px #5b7cff}
+.btn-primary:hover{box-shadow:0 10px 40px -8px #7aa2ff}
+.btn-ghost{border:1px solid rgba(255,255,255,.14);color:#e6e8f0}
+.btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28)}
+:focus-visible{outline:2px solid #7aa2ff;outline-offset:3px}
+@keyframes spin{to{--a:360deg}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pulse-dot{0%{box-shadow:0 0 0 0 #34d39966}100%{box-shadow:0 0 0 10px #34d39900}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
