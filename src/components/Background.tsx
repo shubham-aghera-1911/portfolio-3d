@@ -28,7 +28,7 @@ export default function Background() {
         }
         const X = p.x + px * p.d * 6, Y = p.y + py * p.d * 6
         if (p.big) { ctx.save(); ctx.translate(X, Y); ctx.rotate(p.rot); const s = 10 + p.d * 14; ctx.strokeStyle = 'rgba(139,120,255,.22)'; ctx.strokeRect(-s / 2, -s / 2, s, s); ctx.restore() }
-        else { ctx.fillStyle = `rgba(150,190,255,${0.25 + p.d * 0.4})`; ctx.beginPath(); ctx.arc(X, Y, p.r, 0, 6.283); ctx.fill() }
+        else { ctx.fillStyle = `hsla(${190 + p.d * 160},95%,75%,${0.35 + p.d * 0.5})`; ctx.beginPath(); ctx.arc(X, Y, p.r, 0, 6.283); ctx.fill() }
       }
       m.gx += (m.x - m.gx) * 0.12; m.gy += (m.y - m.gy) * 0.12
       if (glow.current) glow.current.style.transform = `translate(${m.gx - 250}px,${m.gy - 250}px)`
@@ -39,7 +39,8 @@ export default function Background() {
     return () => { cancelAnimationFrame(raf); removeEventListener('resize', resize); removeEventListener('pointermove', mv); document.removeEventListener('visibilitychange', vis) }
   }, [])
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#07080d]">
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#090618]">
+      {[['#6d28d9','-20%','-10%'],['#db2777','35%','60%'],['#0891b2','65%','-15%']].map(([c,t,l],i)=><div key={c} className="aurora" style={{ background:c, top:t, left:l, animationDelay:`${-i*6}s` }} />)}
       <div className="grid-bg absolute inset-0" />
       <canvas ref={cv} className="absolute inset-0 h-full w-full" />
       <div ref={glow} className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full opacity-70" style={{ background: 'radial-gradient(circle,rgba(91,124,255,.16),rgba(139,92,246,.06) 45%,transparent 70%)', willChange: 'transform' }} />

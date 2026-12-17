@@ -1,8 +1,8 @@
 @import "tailwindcss";
-@theme { --font-sans:"Inter",system-ui,sans-serif; --font-display:"Space Grotesk","Inter",sans-serif; }
+@theme { --font-sans:"Manrope",system-ui,sans-serif; --font-display:"Bricolage Grotesque","Manrope",sans-serif; }
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-html{background:#07080d}
-body{margin:0;background:#07080d;color:#e6e8f0;font-family:var(--font-sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{background:#090618}
+body{margin:0;background:#090618;color:#e6e8f0;font-family:var(--font-sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 ::selection{background:#5b7cff55}
 .no-cursor,.no-cursor *{cursor:none!important}
 .sec{position:relative;margin:0 auto;max-width:72rem;padding:7rem 1.25rem}
@@ -26,3 +26,25 @@ body{margin:0;background:#07080d;color:#e6e8f0;font-family:var(--font-sans);over
 @keyframes float{50%{transform:translateY(-8px)}}
 @keyframes pulse-dot{0%{box-shadow:0 0 0 0 #34d39966}100%{box-shadow:0 0 0 10px #34d39900}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+
+/* visual layer */
+h1,h2,h3{text-wrap:balance}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(139,92,246,.05) 45%,rgba(34,211,238,.04));border-color:rgba(190,170,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 50px -30px #000;transition:border-color .3s,box-shadow .3s}
+.glass:hover{border-color:rgba(255,79,216,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 45px -12px #a855f7}
+.grad-text{background-image:linear-gradient(100deg,#22d3ee,#a78bfa,#ff4fd8,#ffb86b,#22d3ee);background-size:250% 100%;animation:shine 7s linear infinite;filter:drop-shadow(0 0 22px rgba(168,85,247,.45))}
+.sec h2.font-display.text-3xl{font-weight:800;background:linear-gradient(100deg,#fff 35%,#c4b5fd 70%,#ff8be4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{transition:transform .2s,background-position .5s,box-shadow .3s,border-color .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:linear-gradient(100deg,#6d4aff,#d946ef,#ff4f9a,#6d4aff);background-size:250% 100%;box-shadow:0 10px 35px -8px #d946ef}
+.btn-primary:hover{background-position:100% 0;box-shadow:0 0 45px -5px #ff4fd8}
+.btn-ghost:hover{border-color:#22d3ee;box-shadow:0 0 28px -8px #22d3ee}
+.aurora{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(60px);opacity:.22;animation:drift 18s ease-in-out infinite alternate}
+.floor{position:absolute;inset:auto 0 0;height:38%;perspective:320px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);opacity:.55}
+.floor::before{content:"";position:absolute;inset:-100% -50% 0;transform:rotateX(62deg);transform-origin:bottom;background-image:linear-gradient(rgba(217,70,239,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.45) 1px,transparent 1px);background-size:60px 60px;animation:floor 2s linear infinite}
+.portrait{position:relative;animation:float 6s ease-in-out infinite}
+.portrait::before{content:"";position:absolute;inset:-4px;border-radius:2.25rem;background:conic-gradient(from var(--a),#22d3ee,#8b5cf6,#ff4fd8,#ffb86b,#22d3ee);filter:blur(22px);opacity:.65;animation:spin 6s linear infinite}
+@supports (animation-timeline:scroll()){.progress{position:fixed;inset:0 0 auto;height:3px;z-index:100;transform-origin:left;background:linear-gradient(90deg,#22d3ee,#8b5cf6,#ff4fd8,#ffb86b);box-shadow:0 0 14px #d946ef;animation:grow linear both;animation-timeline:scroll()}}
+@keyframes shine{to{background-position:250% 0}}
+@keyframes drift{to{transform:translate(18vw,12vh) scale(1.25)}}
+@keyframes floor{to{background-position:0 60px}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}

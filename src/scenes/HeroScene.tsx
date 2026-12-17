@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { ContactShadows, Float } from '@react-three/drei'
+import { ContactShadows, Float, Sparkles } from '@react-three/drei'
 import { MathUtils, type Group } from 'three'
 import { isCoarse, prefersReduced } from '../hooks/useEnv'
 type Mouse = { current: { x: number; y: number } }
@@ -18,9 +18,12 @@ function Core({ mouse, mobile, still }: { mouse: Mouse; mobile: boolean; still: 
     <group ref={outer}>
       <Float speed={still ? 0 : 1.4} floatIntensity={0.6} rotationIntensity={0.15}>
         <group ref={spin}>
-          <mesh castShadow><icosahedronGeometry args={[1.2, 1]} /><meshStandardMaterial color="#3550ff" metalness={0.5} roughness={0.3} flatShading /></mesh>
-          <mesh><icosahedronGeometry args={[1.6, 1]} /><meshBasicMaterial color="#7aa2ff" wireframe transparent opacity={0.22} /></mesh>
+          <mesh castShadow><icosahedronGeometry args={[1.2, 1]} /><meshStandardMaterial color="#6d3bff" emissive="#3b0a6b" metalness={0.75} roughness={0.18} flatShading /></mesh>
+          <mesh><icosahedronGeometry args={[1.6, 1]} /><meshBasicMaterial color="#22d3ee" wireframe transparent opacity={0.32} /></mesh>
         </group>
+        <mesh rotation={[0.5, 0.7, 0]}><torusGeometry args={[2.05, 0.01, 8, 160]} /><meshBasicMaterial color="#ff4fd8" /></mesh>
+        <mesh rotation={[-0.6, -0.5, 0]}><torusGeometry args={[2.75, 0.007, 8, 160]} /><meshBasicMaterial color="#22d3ee" transparent opacity={0.6} /></mesh>
+        <Sparkles count={mobile ? 30 : 90} scale={7} size={3} speed={still ? 0 : 0.5} color="#ffb86b" />
         <group rotation={[1.15, 0, 0.3]}>
           <group ref={ring}>
             <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[2.4, 0.012, 8, 160]} /><meshBasicMaterial color="#a78bfa" /></mesh>
@@ -41,7 +44,7 @@ export default function HeroScene() {
     <Canvas className="!pointer-events-none" camera={{ position: [0, 0, 7], fov: 45 }} dpr={mobile ? [1, 1.5] : [1, 2]} gl={{ antialias: !mobile, powerPreference: 'high-performance' }} frameloop={still ? 'demand' : 'always'}>
       <ambientLight intensity={0.3} />
       <pointLight position={[4, 3, 3]} intensity={90} color="#7aa2ff" />
-      <pointLight position={[-4, -2, 2]} intensity={60} color="#a78bfa" />
+      <pointLight position={[-4, -2, 2]} intensity={60} color="#ff4fd8" />
       <pointLight position={[0, 3, -4]} intensity={50} color="#5eead4" />
       <Core mouse={mouse} mobile={mobile} still={still} />
     </Canvas>)

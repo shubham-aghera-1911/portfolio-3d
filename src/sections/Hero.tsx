@@ -27,6 +27,7 @@ export default function Hero() {
           <Suspense fallback={<div className="flex h-full items-center justify-center"><Orb /></div>}><HeroScene /></Suspense>
         </ErrorBoundary>
       </div>
+      <div className="floor" aria-hidden />
       <div className="sec relative z-10 grid w-full items-center gap-12 !py-28 md:grid-cols-[1.1fr_.9fr]">
         <div>
           <p className="hf glass mb-6 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs text-zinc-300">
@@ -52,11 +53,11 @@ export default function Hero() {
           </div>
         </div>
         {profile.photo && (
-          <div className="hf mx-auto w-full max-w-xs md:max-w-sm">
-            <Tilt className="rounded-[2rem] bg-gradient-to-b from-blue-500/30 to-violet-500/20 p-1.5 shadow-[0_0_80px_-20px_#4f6bff]" max={8}>
+          <div className="hf mx-auto w-full max-w-xs md:max-w-sm"><div className="portrait">
+            <Tilt className="rounded-[2rem] bg-gradient-to-b from-blue-500/30 to-violet-500/20 p-1.5 shadow-[0_0_80px_-20px_#4f6bff]" max={16}>
               <img src={profile.photo} alt="Portrait of Shubham Aghera" width={880} height={963} fetchPriority="high" className="aspect-[4/5] w-full rounded-[1.7rem] object-cover object-top" />
             </Tilt>
-          </div>)}
+          </div></div>)}
       </div>
       <span aria-hidden className="absolute bottom-6 left-1/2 hidden h-10 w-px bg-gradient-to-b from-white/50 to-transparent md:block" style={{ animation: 'float 2.2s ease-in-out infinite' }} />
     </section>)

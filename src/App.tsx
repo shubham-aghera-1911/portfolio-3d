@@ -20,7 +20,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <Background />
       {home ? (<>
-        <Loader /><Cursor /><Nav /><BackToTop />
+        <div className="progress" aria-hidden /><Loader /><Cursor /><Nav /><BackToTop />
         <main><Hero /><About /><Skills /><Projects /><Journey /><Stats /><Terminal /><GitHub /><Contact /></main>
       </>) : <NotFound />}
     </MotionConfig>)
